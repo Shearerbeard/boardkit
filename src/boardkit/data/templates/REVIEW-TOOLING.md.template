@@ -27,6 +27,8 @@ For a repair, include the prior findings and dispositions. Keep prior
 receipts when regenerating a packet. Use `--repo` for another worktree
 and `--suffix` for a supplementary packet.
 
+Follow the retention and worktree-close rules in `PROCESS.md`.
+
 ## Harness bindings
 
 Fill one row per available harness. A configured agent can fill a role;

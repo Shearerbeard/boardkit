@@ -360,10 +360,13 @@ the gate into the card's frontmatter and checklist and logs the insertion.
 
 A packet is regenerable working material, not by itself the record. The
 review receipt and card log preserve the verdict, findings and dispositions;
-the receipt also records authorship and check evidence. Packets are
-reproducible from retained commits. Necessary evidence that cannot be
-regenerated, such as experimental measurements, belongs outside a disposable
-checkout. Resolve uncommitted work and handoffs before removal.
+the receipt also records authorship and check evidence. The commit-range
+diff is reproducible from retained commits. Necessary unique evidence, such
+as experimental measurements, belongs outside disposable checkouts.
+Retained private review material lives in the primary
+checkout's gitignored `.review/`, not a worktree. Worktree staging is temporary;
+copy retained results to the primary checkout before recycling it.
+Resolve uncommitted work and handoffs before removal.
 
 At close, confirm no worker is active, the source commits are safe, and any
 necessary unique evidence or handoff has been preserved or explicitly
