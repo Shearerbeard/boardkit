@@ -273,6 +273,12 @@ checklist that repeats it at the gate is the one that fires.
   verdict. The coordinator can verify minor edits; behavioral repairs return
   to the same review slot.
 
+  For Rust compile, type and exhaustiveness feedback, prefer `cargo check`
+  over `cargo build`. Use `build` when the task needs linking, a runnable
+  binary or artifact, or reproduction of a codegen or linker failure.
+  This choice does not replace required clippy, test or format checks.
+  Honor repository-pinned toolchains, including nightly rustfmt.
+
 - Gate M, manual: the agent exercises the behavior end to end and reports
   what happened.
 - Gate D, drift audit: before any user gate opens, a fresh lower-cost agent
