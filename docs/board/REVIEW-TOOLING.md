@@ -72,9 +72,10 @@ with a recoverable job handle. Run mechanical checks in the candidate
 worktree. If a reviewer cannot read an input, give it a staged packet
 and verify access before starting the review.
 
-The coordinator keeps failed-run evidence with the card. At session close
-account for delegated worktrees, including `.agy-mcp/worktrees/job-*`;
-use `git worktree remove` once their commits and evidence are safe.
+The coordinator keeps failed-run evidence with the card. At session close,
+account for delegated worktrees and follow the worktree close procedure in
+`PROCESS.md`. A staged packet alone does not require retaining its source
+worktree.
 
 ## Stall protocol
 

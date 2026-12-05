@@ -352,13 +352,20 @@ pulling a code card that lacks the gate, or on encountering any already-active
 (`in-progress` or `in-review`) code card without it, the board owner inserts
 the gate into the card's frontmatter and checklist and logs the insertion.
 
-A packet is regenerable working material, never the record. `boardkit init`
-gitignores the review output directory, and `boardkit review-packet`
-rebuilds a packet from the card's commit range whenever a gate needs one
-again; the cards and their logs are the durable record of what was reviewed
-and what was decided. A repo that wants its packets kept un-ignores that
-directory deliberately and owns the consequence: every diff and reviewer
-transcript the directory holds then lives in the repo's history.
+A packet is regenerable working material, not by itself the record. The
+review receipt and card log preserve the verdict, findings and dispositions;
+the receipt also records authorship and check evidence. Packets are
+reproducible from retained commits. Necessary evidence that cannot be
+regenerated, such as experimental measurements, belongs outside a disposable
+checkout. Resolve uncommitted work and handoffs before removal.
+
+At close, confirm no worker is active, the source commits are safe, and any
+necessary unique evidence or handoff has been preserved or explicitly
+dispositioned. Then remove the worktree with ordinary `git worktree remove`;
+do not use `--force` to bypass unfinished work. A leftover `.review`
+directory alone is not a reason to retain a worktree. Follow the repo's
+configured artifact posture and resolve publication failures through the
+receipt workflow; do not discard the evidence needed to retry publication.
 
 ## Type discipline
 
