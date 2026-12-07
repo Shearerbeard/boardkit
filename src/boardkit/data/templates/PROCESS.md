@@ -305,6 +305,7 @@ checklist that repeats it at the gate is the one that fires.
   card is itself the milestone.
 - Gate U, user: stop. Present diffs, findings, and risks. Do not proceed
   without explicit user approval.
+  If the decision turns on how the code behaves, offer to walk through that case together (`code-walkthrough`, if installed).
 - Gate T, user testing: stop. The user exercises the behavior by hand;
   the board owner's deliverable is the handout that makes that possible:
   the exact run commands, a reference prompt or script, the expected
